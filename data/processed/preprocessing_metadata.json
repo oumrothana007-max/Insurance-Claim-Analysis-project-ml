@@ -1,0 +1,32 @@
+{
+  "source_file": "data/raw/insurance.csv",
+  "target": "claim",
+  "random_state": 42,
+  "test_size": 0.2,
+  "rows_train": 1072,
+  "rows_test": 268,
+  "features": [
+    "age",
+    "bmi",
+    "bloodpressure",
+    "children",
+    "bmi_smoker",
+    "is_obese",
+    "gender",
+    "diabetic",
+    "smoker",
+    "region"
+  ],
+  "dropped_columns": [
+    "index",
+    "PatientID"
+  ],
+  "imputation": {
+    "age_median": 38.0,
+    "region_mode": "southeast"
+  },
+  "engineered_features": {
+    "bmi_smoker": "bmi multiplied by smoker flag (Yes=1, No=0)",
+    "is_obese": "1 when bmi >= 30, else 0"
+  }
+}
