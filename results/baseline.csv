@@ -1,0 +1,2 @@
+model,slug,best_params,cv_rmse,train_rmse,train_mae,train_r2,test_rmse,test_mae,test_r2,train_test_r2_gap,train_time_seconds
+Dummy (mean baseline),baseline,{},12830.81,11917.45,8919.57,0.0,12830.81,9552.93,-0.002,0.002,0.0
