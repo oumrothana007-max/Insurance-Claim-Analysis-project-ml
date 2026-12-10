@@ -1,0 +1,2 @@
+model,slug,best_params,cv_rmse,train_rmse,train_mae,train_r2,test_rmse,test_mae,test_r2,train_test_r2_gap,train_time_seconds
+Gradient Boosting,rom_somonea_gradient_boosting,"{""model__learning_rate"": 0.05, ""model__max_depth"": 2, ""model__n_estimators"": 150, ""model__subsample"": 1.0}",5349.85,5011.72,3737.69,0.823,4974.51,3762.33,0.849,-0.026,21.58
