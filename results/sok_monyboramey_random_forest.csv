@@ -1,2 +1,2 @@
 model,slug,best_params,cv_rmse,train_rmse,train_mae,train_r2,test_rmse,test_mae,test_r2,train_test_r2_gap,train_time_seconds
-Random Forest,sok_mony_boramey_random_forest,"{""model__max_depth"": 20, ""model__max_features"": 1.0, ""model__min_samples_leaf"": 4, ""model__n_estimators"": 400}",5308.36,3731.21,2661.57,0.902,5095.0,3747.05,0.842,0.06,30.91
+Random Forest,sok_monyboramey_random_forest,"{""model__max_depth"": 20, ""model__max_features"": 1.0, ""model__min_samples_leaf"": 4, ""model__n_estimators"": 400}",5308.36,3731.21,2661.57,0.902,5095.0,3747.05,0.842,0.06,26.88
