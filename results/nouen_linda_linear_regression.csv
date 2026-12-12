@@ -1,0 +1,2 @@
+model,slug,best_params,cv_rmse,train_rmse,train_mae,train_r2,test_rmse,test_mae,test_r2,train_test_r2_gap,train_time_seconds
+Linear Regression,nouen_linda_linear_regression,"{""model__fit_intercept"": true}",5767.04,5704.62,4240.3,0.771,5652.15,4213.19,0.806,-0.035,0.24
