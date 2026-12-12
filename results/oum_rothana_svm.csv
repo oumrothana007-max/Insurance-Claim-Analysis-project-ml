@@ -1,0 +1,2 @@
+model,slug,best_params,cv_rmse,train_rmse,train_mae,train_r2,test_rmse,test_mae,test_r2,train_test_r2_gap,train_time_seconds
+Support Vector Regression (SVR),oum_rothana_svm,"{""model__regressor__C"": 1, ""model__regressor__epsilon"": 0.2, ""model__regressor__gamma"": ""auto"", ""model__regressor__kernel"": ""rbf""}",5362.03,5001.29,3448.01,0.824,5092.19,3642.24,0.842,-0.018,6.62
