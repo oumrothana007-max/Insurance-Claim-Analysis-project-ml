@@ -1,0 +1,7 @@
+model,slug,best_params,cv_rmse,train_rmse,train_mae,train_r2,test_rmse,test_mae,test_r2,train_test_r2_gap,train_time_seconds
+Random Forest,sok_monyboramey_random_forest,"{""model__max_depth"": 20, ""model__max_features"": 1.0, ""model__min_samples_leaf"": 4, ""model__n_estimators"": 400}",5308.36,3731.21,2661.57,0.902,5095.0,3747.05,0.842,0.06,40.89
+Gradient Boosting,rom_somonea_gradient_boosting,"{""model__learning_rate"": 0.05, ""model__max_depth"": 2, ""model__n_estimators"": 150, ""model__subsample"": 1.0}",5349.85,5011.72,3737.69,0.823,4974.51,3762.33,0.849,-0.026,95.07
+Support Vector Regression (SVR),oum_rothana_svm,"{""model__regressor__C"": 1, ""model__regressor__epsilon"": 0.2, ""model__regressor__gamma"": ""auto"", ""model__regressor__kernel"": ""rbf""}",5362.02,5001.29,3448.01,0.824,5092.19,3642.24,0.842,-0.018,36.93
+k-Nearest Neighbors (k-NN),sophan_sotheany_knn,"{""model__n_neighbors"": 21, ""model__p"": 2, ""model__weights"": ""distance""}",5647.38,0.0,0.0,1.0,5134.57,3815.58,0.84,0.16,13.84
+Linear Regression,nouen_linda_linear_regression,"{""model__fit_intercept"": true}",5767.04,5704.62,4240.3,0.771,5652.15,4213.19,0.806,-0.035,0.82
+Dummy (mean baseline),baseline,{},12830.81,11917.45,8919.57,0.0,12830.81,9552.93,-0.002,0.002,0.0
