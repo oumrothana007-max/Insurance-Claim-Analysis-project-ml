@@ -1,6 +1,6 @@
 # Health Insurance Claim Amount Prediction
 
-**Team:** ROM Somonea IDTB110383, OUM Rothana IDTB110146, SOK Monyboramey IDTB110001, Sophan Sotheany IDTB110337, NOEUN Linda IDTB110168.
+**Team:** ROM Somonea IDTB110383, OUM Rothana IDTB110146, SOK Monyboramey IDTB110001, Sophan Sotheany IDTB110337, NOEUN Linda IDTB110168.\
 **Subject:** Fundamentals of Machine Learning  
 **Lecturer:** Mr. HIM Soklong  
 **Project type:** regression on a shared tabular dataset  
@@ -89,15 +89,8 @@ Supporting files that the notebooks and README use, kept inside the same folders
   results/comparison_table.csv                 table built by 03
   models/best_model_info.json                  best parameters + scores for the app
   models/<name>_<algorithm>.joblib             each member's tuned pipeline
-  slides/figures/                              charts used in the README and slides
+  slides/slides.pdf                           
 ```
-
-There is **no** `src/`, `scripts/`, `reports/`, `utils/` or other helper folder.
-Every notebook is self-contained: the shared feature definitions, `add_features`,
-the preprocessing pipeline, metrics and plot helpers are defined directly in the
-notebook that uses them.
-
----
 
 ## 4. Shared preprocessing (Part A)
 
