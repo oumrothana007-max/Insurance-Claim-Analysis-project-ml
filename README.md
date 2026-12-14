@@ -1,6 +1,6 @@
 # Health Insurance Claim Amount Prediction
 
-**Team:** Team ClaimWise  
+**Team:** ROM Somonea IDTB110383, OUM Rothana IDTB110146, SOK Monyboramey IDTB110001, Sophan Sotheany IDTB110337, NOEUN Linda IDTB110168.
 **Subject:** Fundamentals of Machine Learning  
 **Lecturer:** Mr. HIM Soklong  
 **Project type:** regression on a shared tabular dataset  
@@ -24,8 +24,8 @@
 
 | Item | Detail |
 |---|---|
-| Source | Course-provided `insurance.csv`, adapted from the public **Medical Cost Personal Datasets** on Kaggle |
-| Link | <https://www.kaggle.com/datasets/mirichoi0218/insurance> |
+| Source | Course-provided `insurance.csv`, adapted from the public ** Insurance Claim Analysis: Demographic and Health** on Kaggle |
+| Link | <https://www.kaggle.com/datasets/thedevastator/insurance-claim-analysis-demographic-and-health> |
 | Rows | **1,340 applicants** (1,072 train / 268 test) |
 | Input features | `age`, `gender`, `bmi`, `bloodpressure`, `diabetic`, `children`, `smoker`, `region` (8 features) |
 | Target | `claim` - annual claim amount in USD |
