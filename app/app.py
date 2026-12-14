@@ -5,10 +5,10 @@ Run from the repository root with:
     streamlit run app/app.py
 
 The app loads the saved Pipeline from models/best_model.joblib. It does NOT
-retrain the model: feature engineering, imputation, one-hot encoding, scaling
-and the tuned Random Forest regressor are all inside that one file.
+retrain the model: imputation, one-hot encoding, scaling and the tuned Random
+Forest regressor are all inside that one file. The two engineered features from
+the EDA (``bmi_smoker`` and ``is_obese``) are added just before prediction.
 """
-import sys
 from html import escape
 from pathlib import Path
 
@@ -18,11 +18,6 @@ import streamlit as st
 from streamlit import config as st_config
 
 ROOT = Path(__file__).resolve().parents[1]
-# The saved Pipeline unpickles `src.features.add_features`, so the repository
-# root must be importable before joblib.load is called.
-sys.path.insert(0, str(ROOT))
-from src.features import add_features  # noqa: E402,F401
-
 MODEL_PATH = ROOT / "models" / "best_model.joblib"
 COMPARISON_PATH = ROOT / "results" / "comparison_table.csv"
 MODEL_NAME = "Random Forest"
@@ -201,7 +196,7 @@ with st.sidebar:
         format_func=str.capitalize,
     )
 
-# ---------- Prediction (unchanged) ----------
+# ---------- Prediction ----------
 applicant = pd.DataFrame(
     [{
         "age": float(age),
@@ -214,6 +209,11 @@ applicant = pd.DataFrame(
         "region": region,
     }]
 )
+
+# Engineered features from the EDA. The saved pipeline starts after these, so
+# they must be added here before the model is called.
+applicant["bmi_smoker"] = applicant["bmi"] * applicant["smoker"].map({"Yes": 1, "No": 0}).fillna(0)
+applicant["is_obese"] = (applicant["bmi"] >= 30).astype(int)
 
 prediction = float(model.predict(applicant)[0])
 
