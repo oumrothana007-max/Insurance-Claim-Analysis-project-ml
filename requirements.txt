@@ -15,6 +15,5 @@ ipykernel>=6.0
 # Demo app
 streamlit>=1.30,<2.0
 
-# Slide regeneration (optional; the committed slides.pdf is ready to use)
-reportlab>=4.0,<4.3
+# Image handling (used by the Streamlit demo)
 pillow>=10.0

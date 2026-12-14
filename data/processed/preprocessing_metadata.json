@@ -17,6 +17,20 @@
     "smoker",
     "region"
   ],
+  "numeric_features": [
+    "age",
+    "bmi",
+    "bloodpressure",
+    "children",
+    "bmi_smoker",
+    "is_obese"
+  ],
+  "categorical_features": [
+    "gender",
+    "diabetic",
+    "smoker",
+    "region"
+  ],
   "dropped_columns": [
     "index",
     "PatientID"
@@ -25,8 +39,11 @@
     "age_median": 38.0,
     "region_mode": "southeast"
   },
+  "encoding": "OneHotEncoder(drop='first', handle_unknown='ignore') - demonstrated above; applied by model pipeline",
+  "scaling": "StandardScaler - demonstrated above; applied by model pipeline (fit on train only)",
   "engineered_features": {
     "bmi_smoker": "bmi multiplied by smoker flag (Yes=1, No=0)",
     "is_obese": "1 when bmi >= 30, else 0"
-  }
+  },
+  "note": "Split done before fitting. Imputation values learned on train only. One-hot/scaling are fit inside the model pipeline during training/CV to prevent leakage."
 }

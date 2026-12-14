@@ -2,12 +2,12 @@
   "model_name": "Random Forest",
   "owner": "Sok Mony Boramey",
   "selection_rule": "lowest 5-fold cross-validation RMSE on the training set",
-  "cv_rmse": 5308.36,
-  "test_rmse": 5095.0,
-  "test_mae": 3747.05,
+  "cv_rmse": 5308.38,
+  "test_rmse": 5095.04,
+  "test_mae": 3747.19,
   "test_r2": 0.842,
   "best_params": {
-    "model__max_depth": 20,
+    "model__max_depth": null,
     "model__max_features": 1.0,
     "model__min_samples_leaf": 4,
     "model__n_estimators": 400
