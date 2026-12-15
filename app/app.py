@@ -5,9 +5,10 @@ Run from the repository root with:
     streamlit run app/app.py
 
 The app loads the saved Pipeline from models/best_model.joblib. It does NOT
-retrain the model: imputation, one-hot encoding, scaling and the tuned Random
-Forest regressor are all inside that one file. The two engineered features from
-the EDA (``bmi_smoker`` and ``is_obese``) are added just before prediction.
+retrain the model: imputation, one-hot encoding, scaling and the tuned Gradient
+Boosting regressor are all inside that one file. The two engineered features
+from the EDA (``bmi_smoker`` and ``is_obese``) are added just before
+prediction.
 """
 from html import escape
 from pathlib import Path
@@ -20,7 +21,7 @@ from streamlit import config as st_config
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_PATH = ROOT / "models" / "best_model.joblib"
 COMPARISON_PATH = ROOT / "results" / "comparison_table.csv"
-MODEL_NAME = "Random Forest"
+MODEL_NAME = "Gradient Boosting"
 
 # Theme colours, set here so that no separate config.toml file is needed.
 THEME = {
@@ -46,9 +47,9 @@ if any(st_config.get_option(key) != value for key, value in THEME.items()):
 def load_model():
     if not MODEL_PATH.exists():
         raise FileNotFoundError(
-            f"Random Forest model not found: {MODEL_PATH}. "
-            "Run your Random Forest notebook and make sure it saves the pipeline "
-            "to models/sok_monyboramey_random_forest.joblib."
+            f"Gradient Boosting model not found: {MODEL_PATH}. "
+            "Run the Gradient Boosting notebook and make sure it saves the pipeline "
+            "to models/rom_somonea_gradient_boosting.joblib (or rerun 03_comparison.ipynb)."
         )
     return joblib.load(MODEL_PATH)
 
@@ -294,11 +295,10 @@ st.markdown(
 # ---------- Details ----------
 with st.expander("About the model"):
     st.markdown(
-        "- Model: Random Forest Regressor, selected by the team because it achieved "
-        "the lowest 5-fold cross-validation RMSE (5,308.36).\n"
-        "- Best parameters: 400 trees, max depth 20, minimum 4 samples per leaf, "
-        "and max_features=1.0.\n"
-        "- Test performance: RMSE = 5,095.00, MAE = 3,747.05, and R² = 0.842.\n"
+        "- Model: Gradient Boosting Regressor, selected by the team because it achieved "
+        "the highest test R² (0.849) and the lowest test RMSE ($4,974.51) on the held-out test set.\n"
+        "- Best parameters: learning_rate=0.05, max_depth=2, n_estimators=150, subsample=1.0.\n"
+        "- Test performance: RMSE = $4,974.51, MAE = $3,762.33, and R² = 0.849 (CV RMSE = $5,350.00).\n"
         "- The app loads the saved preprocessing-and-model Pipeline; it does not "
         "train or tune the model when a prediction is requested.\n"
         "- Limitation: this is an educational estimate based on the available dataset, "

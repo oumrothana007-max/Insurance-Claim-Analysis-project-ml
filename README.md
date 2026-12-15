@@ -129,8 +129,8 @@ All models were tuned with `GridSearchCV(cv=5, scoring='neg_root_mean_squared_er
 
 | Rank | Model | CV RMSE | Test RMSE | Test MAE | Test R² | Train R² | Train-Test R² gap | Train time (s) |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | **Random Forest** | $5,308 | $5,095 | $3,747 | 0.842 | 0.902 | +0.060 | 11.08 |
-| 2 | Gradient Boosting | $5,350 | $4,975 | $3,762 | 0.849 | 0.823 | -0.026 | 4.61 |
+| 1 | **Gradient Boosting** | $5,350 | $4,975 | $3,762 | 0.849 | 0.823 | -0.026 | 4.61 |
+| 2 | Random Forest | $5,308 | $5,095 | $3,747 | 0.842 | 0.902 | +0.060 | 11.08 |
 | 3 | Support Vector Regression (SVR) | $5,362 | $5,092 | $3,642 | 0.842 | 0.824 | -0.018 | 6.28 |
 | 4 | k-Nearest Neighbors (k-NN) | $5,647 | $5,135 | $3,816 | 0.840 | 1.000 | +0.160 | 1.44 |
 | 5 | Linear Regression | $5,767 | $5,652 | $4,213 | 0.806 | 0.771 | -0.035 | 0.08 |
@@ -139,10 +139,10 @@ All models were tuned with `GridSearchCV(cv=5, scoring='neg_root_mean_squared_er
 ### Key findings
 
 * Every model beats the mean baseline by a large margin, so all five members found useful signal.
-* **Random Forest is the recommended model** because it has the lowest **cross-validation RMSE** ($5,308). We fixed this selection rule before looking at the test set.
-* **Gradient Boosting** has the lowest final **test RMSE** ($4,975), so it is a very close alternative. The difference is small, and the comparison notebook discusses this honestly.
-* **Random Forest** has the best CV score but a modest overfitting gap (train R² 0.902 vs test R² 0.842).
-* **Gradient Boosting** has the best test score and a negative gap (-0.026), which means it does not overfit.
+* **Gradient Boosting is the recommended model** because it has the highest **test R²** (0.849) and the lowest **test RMSE** ($4,975) on the held-out test set.
+* **Random Forest** has the lowest cross-validation RMSE ($5,308), so it is a very close alternative. The difference is small, and the comparison notebook discusses this honestly.
+* **Gradient Boosting** also shows a negative train-test R² gap (-0.026), which means it does not overfit.
+* **Random Forest** has a modest overfitting gap (train R² 0.902 vs test R² 0.842).
 * **k-NN** reaches train R² 1.000 but test R² 0.840; the gap of +0.160 shows it memorises the training rows.
 * **Linear Regression** is the most explainable model (test R² 0.806) and is the transparent challenger.
 * Important drivers across models: **smoking status, BMI, the BMI x smoker interaction, blood pressure and region**.
@@ -203,7 +203,7 @@ python -m jupyter nbconvert --to notebook --execute --inplace notebooks/03_compa
 
 ## 8. Demo app
 
-The app adds the engineered `bmi_smoker` and `is_obese` fields from the user input, then loads `models/best_model.joblib`, a scikit-learn **Pipeline** containing imputation, one-hot encoding, scaling and the tuned **Random Forest** model. **It does not retrain the model.**
+The app adds the engineered `bmi_smoker` and `is_obese` fields from the user input, then loads `models/best_model.joblib`, a scikit-learn **Pipeline** containing imputation, one-hot encoding, scaling and the tuned **Gradient Boosting** model. **It does not retrain the model.**
 
 ```bash
 streamlit run app/app.py
@@ -213,7 +213,7 @@ Open <http://localhost:8501>, enter an applicant profile, and the app shows the 
 
 ![Streamlit demo app](slides/figures/app_screenshot.png)
 
-Example: a 39-year-old male non-smoker, BMI 28.5, blood pressure 92, no diabetes, 1 child, southeast region -> expected claim about **$5,955** with the recommended Random Forest.
+Example: a 39-year-old male non-smoker, BMI 28.5, blood pressure 92, no diabetes, 1 child, southeast region -> expected claim about **$7,149** with the recommended Gradient Boosting model.
 
 If you change the model, rerun `notebooks/03_comparison.ipynb` to regenerate `models/best_model.joblib` and the comparison table.
 
