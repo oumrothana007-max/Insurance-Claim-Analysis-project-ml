@@ -23,7 +23,7 @@ MODEL_PATH = ROOT / "models" / "best_model.joblib"
 COMPARISON_PATH = ROOT / "results" / "comparison_table.csv"
 MODEL_NAME = "Gradient Boosting"
 
-# Theme colours, set here so that no separate config.toml file is needed.
+# Theme colours, set here so that no separate config.toml file is need.
 THEME = {
     "theme.base": "light",
     "theme.primaryColor": "#24466B",
