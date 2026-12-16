@@ -77,7 +77,7 @@ Insurance-Claim-Analysis-project-ml/
   app/
     app.py                            Streamlit demo
   slides/
-    slides.pdf                        presentation
+    Insurance Claim Prediction.pdf                        presentation
 ```
 
 Supporting files that the notebooks and README use, kept inside the same folders:
@@ -113,13 +113,11 @@ The saved demo pipeline repeats the same logic from raw input, so the app can ac
 
 | Name | GitHub username | Algorithm | Notebook | Shared tasks |
 |---|---|---|---|---|
-| Oum Rothana | [`@oumrothana007-max`](https://github.com/oumrothana007-max) | Support Vector Regression | `02_oum_rothana_svm.ipynb` | EDA, preprocessing, baseline, comparison review |
-| Rom Somonea | [`@Somonea26`](https://github.com/Somonea26) | Gradient Boosting | `02_rom_somonea_gradient_boosting.ipynb` | Comparison notebook, recommendation, trade-offs |
+| Rom Somonea | [`@Somonea26`](https://github.com/Somonea26) | Gradient Boosting | `02_rom_somonea_gradient_boosting.ipynb` | Slides, introduction, EDA and Analysis(Data Preprocessing), task breakdown|
+| Oum Rothana | [`@oumrothana007-max`](https://github.com/oumrothana007-max) | Support Vector Regression | `02_oum_rothana_svm.ipynb` | EDA and Analysis, comparison review |
 | Nouen Linda | [`@Linda364`](https://github.com/Linda364) | Linear Regression | `02_nouen_linda_linear_regression.ipynb` | README, results summary, business interpretation |
-| Sophan Sotheany | [`@Theany12`](https://github.com/Theany12) | k-Nearest Neighbors | `02_sophan_sotheany_knn.ipynb` | Streamlit demo app, app testing |
-| Sok Mony Boramey | [`@moyboramey`](https://github.com/moyboramey) | Random Forest | `02_sok_monyboramey_random_forest.ipynb` | Slides, presentation coordination, task breakdown |
-
-**Important:** each member must open, understand and commit their **own** notebook and results file from their **own** GitHub account (at least 3 commits on different days).
+| Sophan Sotheany | [`@Theany12`](https://github.com/Theany12) | k-Nearest Neighbors | `02_sophan_sotheany_knn.ipynb` | Comparison notebook, trade-offs  |
+| Sok Mony Boramey | [`@moyboramey`](https://github.com/moyboramey) | Random Forest | `02_sok_monyboramey_random_forest.ipynb` | Streamlit demo app, app testing, Project pipeline and technology |
 
 ---
 
@@ -235,7 +233,7 @@ If you change the model, rerun `notebooks/03_comparison.ipynb` to regenerate `mo
 
 ## 11. Citations
 
-* Kaggle Medical Cost Personal Datasets: <https://www.kaggle.com/datasets/mirichoi0218/insurance>
+* Kaggle Insurance Claim Analysis: Demographic and Health: <https://www.kaggle.com/datasets/thedevastator/insurance-claim-analysis-demographic-and-health>
 * scikit-learn - Linear Regression: <https://scikit-learn.org/stable/modules/linear_model.html#ordinary-least-squares>
 * scikit-learn - Random Forests: <https://scikit-learn.org/stable/modules/ensemble.html#forest>; L. Breiman (2001), *Random Forests*.
 * scikit-learn - Gradient Boosting: <https://scikit-learn.org/stable/modules/ensemble.html#gradient-boosting>; J. Friedman (2001), *Greedy Function Approximation: A Gradient Boosting Machine*.
@@ -248,10 +246,9 @@ If you change the model, rerun `notebooks/03_comparison.ipynb` to regenerate `mo
 ## 12. Limitations and next steps
 
 1. **Small single-snapshot dataset:** 1,340 rows and a 268-row test set; no external, temporal or cross-insurer validation.
-2. **Skewed target with expensive outliers:** all models under-estimate the most expensive claims. A log-transformed target, Tweedie/Gamma loss, or a two-stage model (probability of a large claim, then size) could help.
-3. **No medical-history features** (diagnoses, procedures, medication) - likely the strongest missing predictors.
-4. **No subgroup fairness analysis** by age, sex or region, which is essential before using a pricing model in production.
-5. **The dataset may be synthetic or adapted** from a public Kaggle dataset; results should not be treated as a real actuarial model.
+2. **Missing information:** No medical-history features, so the model cannot see an applicant's full health.
+3. **Expensive claims:** Very high claims are under-estimated, so the model is least reliable where the cost is highest.
+4. **Data source:** The data may be synthetic or adapted from a public Kaggle dataset. Results should not be treated as a real actuarial model.
 
 With more time: collect more years of claims, add medical-history features, try XGBoost/LightGBM/CatBoost with early stopping and a log target, calibrate prediction intervals, and run a fairness/error analysis by subgroup.
 
@@ -264,4 +261,4 @@ With more time: collect more years of claims, add medical-history features, try 
 - [ ] Add every member as a collaborator to the team repository.
 - [ ] Confirm all notebooks run with **Restart & Run All** without errors.
 - [ ] Confirm `streamlit run app/app.py` works on a clean clone and loads `models/best_model.joblib`.
-- [ ] Keep `slides/slides.pdf` in the repository and submit the repository link on the LMS before **18 December 2026**.
+- [ ] Keep `slides/Insurance Claim Prediction.pdf` in the repository and submit the repository link on the LMS before **18 December 2026**.
