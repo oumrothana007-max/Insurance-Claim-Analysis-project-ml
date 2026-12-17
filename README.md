@@ -209,7 +209,7 @@ streamlit run app/app.py
 
 Open <http://localhost:8501>, enter an applicant profile, and the app shows the expected annual claim, a planning range (+/- one test RMSE) and a short business interpretation.
 
-![Streamlit demo app](slides/figures/app_screenshot.png)
+![Streamlit demo app](slides/figures/App.jpg)
 
 Example: a 39-year-old male non-smoker, BMI 28.5, blood pressure 92, no diabetes, 1 child, southeast region -> expected claim about **$7,149** with the recommended Gradient Boosting model.
 
@@ -256,9 +256,9 @@ With more time: collect more years of claims, add medical-history features, try 
 
 ## 13. Before submission - checklist
 
-- [ ] Confirm every GitHub username in the member table matches the account used for that member's commits.
-- [ ] Each member commits **their own** notebook and results file from their own GitHub account (at least 3 commits on different days, meaningful messages).
-- [ ] Add every member as a collaborator to the team repository.
-- [ ] Confirm all notebooks run with **Restart & Run All** without errors.
-- [ ] Confirm `streamlit run app/app.py` works on a clean clone and loads `models/best_model.joblib`.
-- [ ] Keep `slides/Insurance Claim Prediction.pdf` in the repository and submit the repository link on the LMS before **18 December 2026**.
+- [x] Confirm every GitHub username in the member table matches the account used for that member's commits.
+- [x] Each member commits **their own** notebook and results file from their own GitHub account (at least 3 commits on different days, meaningful messages).
+- [x] Add every member as a collaborator to the team repository.
+- [x] Confirm all notebooks run with **Restart & Run All** without errors.
+- [x] Confirm `streamlit run app/app.py` works on a clean clone and loads `models/best_model.joblib`.
+- [x] Keep `slides/Insurance Claim Prediction.pdf` in the repository and submit the repository link on the LMS before **18 December 2026**.
