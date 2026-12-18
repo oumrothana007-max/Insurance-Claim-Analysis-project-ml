@@ -56,40 +56,64 @@ instructions, `Insurance-Claim-Analysis-project-ml/` on GitHub):
 
 ```
 Insurance-Claim-Analysis-project-ml/
-  README.md                           business question, dataset, how to run, member table
-  requirements.txt
-  data/
-    raw/insurance.csv                 original dataset
-    processed/train.csv               shared training set (1,072 rows)
-    processed/test.csv                shared test set (268 rows)
-  notebooks/
-    01_eda_preprocessing.ipynb        shared EDA, split, preprocessing, baseline
-    02_oum_rothana_svm.ipynb
-    02_rom_somonea_gradient_boosting.ipynb
-    02_nouen_linda_linear_regression.ipynb
-    02_sophan_sotheany_knn.ipynb
-    02_sok_monyboramey_random_forest.ipynb
-    03_comparison.ipynb               shared comparison, recommendation, saved pipeline
-  results/
-    <name>_<algorithm>.csv            one result file per member
-  models/
-    best_model.joblib                 recommended model + its preprocessing (Pipeline)
-  app/
-    app.py                            Streamlit demo
-  slides/
-    Insurance Claim Prediction.pdf                        presentation
-```
-
-Supporting files that the notebooks and README use, kept inside the same folders:
-
-```
-  data/processed/preprocessing_metadata.json   split/feature metadata written by 01
-  results/baseline.csv                         dummy mean baseline result
-  results/pred_*.csv                           test predictions used by 03 charts
-  results/comparison_table.csv                 table built by 03
-  models/best_model_info.json                  best parameters + scores for the app
-  models/<name>_<algorithm>.joblib             each member's tuned pipeline
-  slides/slides.pdf                           
+│
+├── README.md                       Project overview, business problem, dataset description, project structure, how to run, and team member information.  
+├── requirements.txt                List of required Python libraries and dependencies.
+├── data/
+│   ├── raw/
+│   │   └── insurance.csv           Original insurance dataset.       
+│   └── processed/
+│       ├── train.csv               Shared training dataset (1,072 rows).   
+│       └── test.csv                Shared testing dataset (268 rows).         
+├── notebooks/
+│   ├── 01_eda_preprocessing.ipynb     Shared exploratory data analysis (EDA), data cleaning, preprocessing, train-test splitting, and baseline model.  
+│   ├── 02_oum_rothana_svm.ipynb       Individual Support Vector Machine (SVM) model.  
+│   ├── 02_rom_somonea_gradient_boosting.ipynb        Individual Gradient Boosting model.  
+│   ├── 02_nouen_linda_linear_regression.ipynb        Individual Linear Regression model.  
+│   ├── 02_sophan_sotheany_knn.ipynb                  Individual K-Nearest Neighbors (KNN) model.   
+│   ├── 02_sok_monyboramey_random_forest.ipynb        Individual Random Forest model.   
+│   └── 03_comparison.ipynb                           Shared model comparison, performance evaluation, best model recommendation, and pipeline saving.
+├── results/
+│   ├── baseline.csv                                    Baseline model evaluation results.  
+│   ├── comparison_table.csv                            Performance comparison of all machine learning models.   
+│   ├── nouen_linda_linear_regression.csv               Linear Regression evaluation results.   
+│   ├── oum_rothana_svm.csv                             SVM evaluation results.  
+│   ├── rom_somonea_gradient_boosting.csv               Gradient Boosting evaluation results.   
+│   ├── sophan_sotheany_knn.csv                         KNN evaluation results.   
+│   ├── sok_monyboramey_random_forest.csv               Random Forest evaluation results.   
+│   ├── pred_baseline.csv                               Baseline model predictions.  
+│   ├── pred_nouen_linda_linear_regression.csv          Linear Regression predictions.  
+│   ├── pred_oum_rothana_svm.csv                        SVM predictions.  
+│   ├── pred_rom_somonea_gradient_boosting.csv          Gradient Boosting predictions.  
+│   ├── pred_sophan_sotheany_knn.csv                    KNN predictions.  
+│   └── pred_sok_monyboramey_random_forest.csv          Random Forest predictions.      
+├── models/
+│   │
+│   ├── best_model.joblib
+│   ├── best_model_info.json
+│   ├── nouen_linda_linear_regression.ipynb
+│   ├── oum_rothana_svm.joblib
+│   ├── rom_somonea_gradient_boosting.joblib
+│   ├── sok_monyboramey_random_forest.joblib
+│   └── sophan_sotheany_knn.joblib
+├── app/
+│   └── app.py         Streamlit application for demonstrating the selected model and generating predictions.             
+└── slides/
+    ├── Insurance Claim Prediction.pdf         Project presentation slides.  
+    └── figures/
+        ├── 01_01_missing_values.png
+        ├── 01_02_target_distribution.png
+        ├── 01_03_smoker_claim.png
+        ├── 01_04_correlation_heatmap.png
+        ├── 01_05_bmi_smoker_interaction.png
+        ├── 01_06_bloodpressure_claim.png
+        │   Relationship between blood pressure and insurance claims.
+        ├── 02_nouen_linda_linear_regression_*.png
+        ├── 02_oum_rothana_svm_*.png
+        ├── 02_rom_somonea_gradient_boosting_*.png
+        ├── 02_sophan_sotheany_knn_*.png
+        ├── 02_sok_monyboramey_random_forest_*.png
+        └── ... (other model visualizations)
 ```
 
 ## 4. Shared preprocessing (Part A)
